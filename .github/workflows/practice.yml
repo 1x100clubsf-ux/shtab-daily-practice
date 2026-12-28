@@ -1,0 +1,13 @@
+name: Daily evaluation
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run daily evaluation
+        run: curl -fsS --retry 2 --max-time 20 -X POST https://shtab-projects-73fx.relaxedtick4.chatgpt.site/practice
